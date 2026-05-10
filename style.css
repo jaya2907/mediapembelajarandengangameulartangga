@@ -1,0 +1,260 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0;
+}
+
+/* --- WARNA TEMA TENANG & FUN --- */
+:root {
+    --bg-color: #70bb73; 
+    --board-bg: #fff9c4; 
+    --brown-wood: #8d6e63; 
+    --brown-dark: #5d4037;
+    --primary: #a44223; 
+    --primary-hover: #66bb6a;
+    --text-main: #4e342e;
+}
+
+/* body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden; */
+    body {
+    background-color: var(--bg-color); /* Tetap biarkan sebagai cadangan jika foto gagal dimuat */
+    
+    /* Tambahkan kode di bawah ini */
+    background-image: url('wp2.png'); /* Ganti dengan nama file foto kamu yang sebenarnya */
+    background-size: cover; /* Membuat gambar menutupi seluruh layar penuh */
+    background-position: center; /* Memastikan titik tengah gambar berada di tengah layar */
+    background-attachment: fixed; /* Membuat background diam dan tidak ikut ter-scroll */
+    background-repeat: no-repeat; /* Mencegah gambar berulang seperti ubin */
+
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen { display: none; width: 100%; height: 100vh; padding: 20px; }
+.screen.active { display: flex; flex-direction: column; justify-content: center; align-items: center; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.splash-bg { background-color: white; }
+.logo-container { animation: popUpLogo 5s forwards; }
+.splash-logo { width: 150px; }
+@keyframes popUpLogo {
+    0% { transform: scale(0); opacity: 0; }
+    20% { transform: scale(1.5); opacity: 1; }
+    80% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+.board-panel {
+    background-color: var(--board-bg);
+    border: 6px solid var(--brown-wood);
+    border-radius: 20px; padding: 30px; text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 500px; width: 100%;
+}
+.wide-board { max-width: 800px; }
+
+h2 { color: var(--brown-dark); margin-bottom: 15px; font-size: 28px; }
+p { margin-bottom: 20px; font-size: 18px; line-height: 1.5; }
+
+.header-title {
+    font-size: 36px; font-weight: bold; color: var(--brown-dark);
+    margin-bottom: 30px; text-shadow: 1px 1px 0px white;
+}
+
+.content-area {
+    background: white; padding: 20px; border-radius: 10px;
+    border: 2px dashed var(--brown-wood); text-align: left;
+    margin-bottom: 20px; min-height: 200px; max-height: 60vh; overflow-y: auto;
+}
+
+.input-field {
+    width: 100%; padding: 12px; margin-bottom: 20px;
+    border: 3px solid var(--brown-wood); border-radius: 10px;
+    font-size: 18px; text-align: center;
+}
+
+.btn {
+    padding: 12px 25px; font-size: 18px; font-weight: bold;
+    border: none; border-radius: 10px; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    margin: 5px;
+}
+.btn:active { transform: translateY(4px); box-shadow: none; }
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-back { background-color: #e0e0e0; color: #333; }
+.btn-full { width: 100%; margin: 10px 0; }
+
+/* --- GRID MENU HOME & GAME --- */
+/* Menu Utama: Tetap Grid 2x2 */
+.grid-menu {
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px; 
+    width: 100%; 
+    max-width: 600px;
+}
+
+/* Menu Game: Diubah jadi Flexbox agar sejajar ke tengah */
+.grid-menu.small-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 650px;
+}
+
+.menu-box {
+    background-color: white; border: 4px solid var(--primary);
+    border-radius: 15px; padding: 20px; text-align: center;
+    cursor: pointer; transition: transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+
+/* Ukuran tetap hanya diterapkan di Menu Game agar kotaknya konsisten */
+.small-grid .menu-box {
+    width: 180px; 
+}
+/* Pastikan modal-box tidak lebih tinggi dari layar */
+.modal-box {
+    max-height: 90vh; /* Maksimal 90% tinggi layar */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bagian konten yang akan memunculkan scrollbar */
+.modal-content-scroll {
+    overflow-y: auto;
+    padding-right: 10px; /* Ruang agar scrollbar tidak menutupi teks */
+}
+
+/* Opsional: mempercantik tampilan scrollbar (khusus Chrome/Safari) */
+.modal-content-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-content-scroll::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+}
+
+
+.menu-box:hover { transform: translateY(-5px); background-color: #f1f8e9; }
+.menu-icon { font-size: 50px; margin-bottom: 10px; }
+.menu-box h3 { font-size: 18px; color: var(--brown-dark); }
+
+/* --- SETUP PEMAIN --- */
+.player-inputs {
+    display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;
+    max-height: 200px; overflow-y: auto; padding: 5px;
+}
+.player-row { display: flex; align-items: center; gap: 10px; }
+.color-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-block; }
+
+.game-layout { display: flex; gap: 20px; align-items: flex-start; max-width: 1000px; width: 100%; }
+
+.board-container {
+    background-color: var(--brown-dark); padding: 5px; border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.board {
+    display: grid; grid-template-columns: repeat(10, 60px); grid-template-rows: repeat(6, 60px); gap: 2px;
+    position: relative; /* Penting untuk efek membentang */
+}
+.square {
+    background-color: #fdfbf7; border-radius: 4px;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center;
+    font-size: 14px; font-weight: bold; color: #ccc;
+    position: relative; padding: 2px; gap: 2px;
+}
+.square:nth-child(even) { background-color: #f4ebd8; }
+
+.square.tangga { border-bottom: 5px solid #81c784; }
+.square.ular { border-top: 5px solid #e57373; }
+
+/* Gambar Ular dan Tangga yang Membentang */
+.konektor-ular-tangga {
+    position: absolute;
+    transform-origin: 0 50%;
+    z-index: 5; 
+    pointer-events: none; /* Agar klik kotak tidak terhalang gambar */
+    opacity: 0.9;
+    filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.4)); /* Efek timbul */
+}
+
+.token {
+    width: 14px; height: 14px; border-radius: 50%; border: 1px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 10;
+}
+
+.side-panel {
+    background: white; border: 4px solid var(--brown-wood); border-radius: 15px;
+    padding: 20px; min-width: 250px; text-align: center;
+}
+.dice-display { font-size: 60px; margin: 15px 0; }
+.player-list { margin-top: 20px; text-align: left; font-size: 14px; }
+.player-status { padding: 5px; border-radius: 5px; margin-bottom: 5px; }
+.player-status.active { background-color: #fff9c4; font-weight: bold; border: 1px solid #ccc; }
+
+.modal {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal.hidden { display: none !important; }
+.modal-box {
+    background: white; padding: 30px; border-radius: 20px;
+    text-align: center; width: 90%; max-width: 400px;
+    border: 5px solid var(--primary);
+}
+.options-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+th, td { border: 1px solid var(--brown-wood); padding: 10px; text-align: center; }
+th { background-color: var(--primary); color: white; }
+/* --- TOMBOL MUTE MUSIK --- */
+.btn-mute {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--primary);
+    color: white;
+    border: 3px solid var(--brown-wood);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 2000; /* Z-index besar agar selalu ada di lapisan paling atas */
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    transition: all 0.2s;
+}
+
+.btn-mute:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+/* --- UKURAN KHUSUS KOTAK PROFIL --- */
+.profil-board {
+    max-width: 600px; /* Ubah angka ini untuk melebarkan/menyempitkan kotak */
+    width: 90%;       /* Biar tetap responsif di layar HP */
+}
+/* Membuat gambar di dalam kuis otomatis responsif */
+.modal-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; /* Opsional: agar ujung gambar agak membulat */
+}

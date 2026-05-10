@@ -1,0 +1,18 @@
+    {
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1. Buka di Chrome (File Lokal / Tanpa Server)",
+            "type": "chrome",
+            "request": "launch",
+            "file": "${workspaceFolder}/index.html"
+        },
+        {
+            "name": "2. Buka di Chrome (Pakai Live Server - Port 5500)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:5500",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ular Tangga Edukasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="lagu1.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="btnMute" class="btn-mute" onclick="toggleMusic()">🔇</button>
+
+    <section id="screen-splash" class="screen active splash-bg">
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/State_University_of_Surabaya_logo.png" alt="UNESA" class="splash-logo">
+        </div>
+    </section>
+
+   <section id="screen-login" class="screen hidden main-bg">
+        <div class="board-panel">
+            <h2>Halooo!</h2>
+            <p>Silahkan masukkan nomor kelompok kamu</p>
+            
+            <input type="text" id="inputKelompok" placeholder="Contoh: Kelompok 1" class="input-field">
+            
+            <input type="password" id="inputPin" placeholder="Masukkan PIN" class="input-field" style="margin-top: 15px;">
+            
+            <button class="btn btn-primary" onclick="masukHome()" style="margin-top: 20px;">Masuk</button>
+        </div>
+    </section>
+
+    <section id="screen-home" class="screen hidden main-bg">
+        <div class="header-title">Menu Utama
+        </div>
+        <div class="grid-menu">
+            <div class="menu-box" onclick="goToScreen('screen-pendahuluan')">
+                <div class="menu-icon">📖</div>
+                <h3>Pendahuluan</h3>
+            </div>
+            <div class="menu-box" onclick="goToScreen('screen-materi')">
+                <div class="menu-icon">📚</div>
+                <h3>Materi Pembelajaran</h3>
+            </div>
+            <div class="menu-box" onclick="goToScreen('screen-game-menu')">
+                <div class="menu-icon">🎲</div>
+                <h3>Game Ular Tangga</h3>
+            </div>
+            <div class="menu-box" onclick="goToScreen('screen-profil')">
+                <div class="menu-icon">👨‍🏫</div>
+                <h3>Profil Penyusun</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-pendahuluan" class="screen hidden main-bg">
+        <div class="board-panel wide-board">
+            <h2>Pendahuluan</h2>
+            <div class="content-area">
+                <p>Capaian Pembelajaran</p>
+                <p>Pada akhir Fase F, peserta didik mengaitkan hubungan antara struktur dan fungsi organel di dalam sel; menerapkan prinsip-prinsip bioproses yang terjadi di dalam sel; menganalisis keterkaitan antar sistem organ dalam tubuh untuk merespons stimulus internal dan eksternal; menerapkan prinsip pewarisan sifat; mengaitkan mekanisme evolusi dengan proses terjadi keanekaragaman dan kelangsungan hidup organisme; menerapkan prinsip pertumbuhan dan perkembangan; serta menganalisis proses bioteknologi modern.</p>
+                <p>Tujuan Pembelajaran</p>
+                <p>1.	Peserta didik dapat menjelaskan serta mengidentifikasi struktur dan fungsi organ penyusun sistem pencernaan manusia</p>
+                <p>2.	Peserta didik dapat menjelaskan proses pencernaan mekanik dan kimiawi yang terjadi pada setiap organ pencernaan.</p>
+                <p>3.	Peserta didik dapat menganalisis peran enzim pencernaan dan kelenjar aksesori dalam memecah zat makanan.</p>
+                <p>4.	Peserta didik dapat mengevaluasi gangguan pencernaan serta merancang solusi/upaya menjaga kesehatan sistem pencernaan.</p>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('screen-home')">Kembali</button>
+        </div>
+    </section>
+
+    <section id="screen-materi" class="screen hidden main-bg">
+        <div class="board-panel wide-board">
+            <h2>Materi Pembelajaran</h2>
+            <div class="content-area">
+                <p> Sistem pencernaan manusia merupakan sistem yang memiliki fungsi memecah makanan dan minuman dari luar tubuh menjadi ukuran yang lebih kecil agar mampu diakses oleh enzim-enzim tubuh. Oleh enzim, pecahan makanan tersebut akan didigesti secara kimia menjadi zat gizi yang diserap dan ditransportasikan ke seluruh tubuh. <br><br> <img src='materi1.jpg' width='200'> <br><br></p>
+                <p> Sistem pencernaan memiliki beberapa organ dan setiap organ memiliki peran dalam memecah makanan dan mengelola sisa-sisa makanan tersebut. <br><br> <img src='materi2.png' width='650'> <br><br></p>
+                <p> Proses pencernaan makanan di dalam tubuh ada dua macam, yaitu: <br> 1.	Pencernaan mekanis: merupakan pemecahan atau penghancuran makanan secara fisik dari zat makanan yang kasar menjadi zat makanan yang lebih halus. Contohnya gjgi memotong-motong dan mengunyah makanan, gerak yang mendorong makanan dari kerongkongan sampai ke usus (gerak peristaltik). <br> 2.	Pencernaan kimiawi: merupakan proses pemecahan makanan dari molekul kompleks menjadi molekul-molekul yang sederhana dengan bantuan getah pencernaan (enzim) yang dihasilkan oleh kelenjar pencernaan. <br><br> <img src='materi3.png' width='650'> <br><br></p>
+                <p> Gangguan/kelainan pada sistem pencernaan <br><br> <img src='materi4.png' width='650'> <br><br></p>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('screen-home')">Kembali</button>
+        </div>
+    </section>
+
+    <section id="screen-profil" class="screen hidden main-bg">
+        <div class="board-panel profil-board">
+            <h2>Profil Penyusun</h2>
+            <!-- <div class="content-area"> -->
+                <p><br><br> <img src='profilpenyusun3.png' width='500'> <br><br></p>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('screen-home')">Kembali</button>
+        </div>
+    </section>
+
+    <section id="screen-game-menu" class="screen hidden main-bg">
+        <div class="header-title">Menu Game</div>
+        <div class="grid-menu small-grid">
+            <div class="menu-box" onclick="goToScreen('screen-aturan')">
+                <div class="menu-icon">📜</div>
+                <h3>Aturan Bermain</h3>
+            </div>
+            <div class="menu-box" onclick="goToScreen('screen-setup-pemain')">
+                <div class="menu-icon">🎮</div>
+                <h3>Play Game</h3>
+            </div>
+            <div class="menu-box" onclick="tampilkanKlasemen()">
+                <div class="menu-icon">🏆</div>
+                <h3>Papan Klasemen</h3>
+            </div>
+        </div>
+        <br>
+        <button class="btn btn-back" onclick="goToScreen('screen-home')">Kembali ke Home</button>
+    </section>
+
+    <section id="screen-aturan" class="screen hidden main-bg">
+        <div class="board-panel wide-board">
+            <h2>Aturan Bermain</h2>
+            <div class="content-area">
+                <p>1.  Peserta didik dibagi menjadi beberapa kelompok (1 kelompok terdiri dari 4–5 orang).</p>
+                <p>2.  Setiap kelompok memilih satu pion sebagai perwakilan di papan permainan.</p>
+                <p>3.  Kelompok secara bergiliran mengklik lempar dadu, pion bergerak sesuai angka dadu.</p>
+                <p>4.  Setiap pion berhenti di suatu kotak, kelompok wajib menjawab soal yang muncul.</p>
+                <p>5.  Setiap kelompok diberi waktu untuk berdiskusi sebelum menjawab soal.</p>
+                <p>6.  Jawaban benar → mendapat poin dan pion akan tetap berada dikotak, jawaban salah → tidak mendapat poin dan pion akan mundur 5 langkah.</p>
+                <p>7.  Jika pion berhenti di kotak tangga maka pion naik, dan jika pion berhenti di kotak ular pion turun.</p>
+                <p>8.  Permainan berakhir saat mencapai FINISH atau waktu habis</p>
+                <p>9.  Kelompok dengan poin tertinggi dinyatakan sebagai pemenang.</p>
+                <p>10. Setiap anggota kelompok wajib berpartisipasi dalam diskusi.</p>
+                <p>11. Tidak diperbolehkan membuka buku atau internet saat permainan berlangsung (kecuali fitur materi yang disediakan guru).</p>
+                <p>12. Bersikap jujur, sportif, dan bekerja sama selama permainan.</p>
+            </div>
+            <button class="btn btn-back" onclick="goToScreen('screen-game-menu')">Kembali</button>
+        </div>
+    </section>
+
+    <section id="screen-klasemen" class="screen hidden main-bg">
+        <div class="board-panel wide-board">
+            <h2>🏆 Papan Klasemen Skor 🏆</h2>
+            <div id="klasemenTableContainer" class="content-area">
+                </div>
+            <button class="btn btn-primary" style="background-color: #f44336;" onclick="resetKlasemen()">Hapus Data Klasemen</button>
+            <button class="btn btn-back" onclick="goToScreen('screen-game-menu')">Kembali</button>
+        </div>
+    </section>
+
+    <section id="screen-setup-pemain" class="screen hidden main-bg">
+        <div class="board-panel">
+            <h2>Pengaturan Pemain</h2>
+            <p>Pilih jumlah pemain (1 - 7 Orang):</p>
+            <input type="number" id="jumlahPemain" min="1" max="7" value="2" class="input-field" onchange="generatePlayerInputs()">
+            
+            <div id="playerInputsContainer" class="player-inputs">
+            </div>
+
+            <button class="btn btn-back" onclick="goToScreen('screen-game-menu')">Kembali</button>
+            <button class="btn btn-primary" onclick="mulaiGame()">Mulai Bermain!</button>
+        </div>
+    </section>
+
+    <section id="screen-game-board" class="screen hidden game-bg">
+        <div class="game-layout">
+            <div class="board-container">
+                <div id="board" class="board"></div>
+            </div>
+            
+            <div class="side-panel">
+                <h3 id="giliranText">Giliran: Pemain 1</h3>
+                
+                <div class="dice-area">
+                    <div id="diceValue" class="dice-display">🎲</div>
+                    <button id="btnRoll" class="btn btn-primary btn-full" onclick="rollDice()">Lempar Dadu</button>
+                </div>
+
+                <div class="player-list" id="playerListUI">
+                </div>
+                
+                <button class="btn btn-back btn-full" style="margin-top: 20px; border: 2px solid #ccc;" onclick="keluarKeMenu()">Kembali ke Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-skor" class="screen hidden main-bg">
+        <div class="board-panel wide-board">
+            <h2>🏆 Hasil Akhir Permainan 🏆</h2>
+            <div id="scoreTableContainer" class="content-area">
+            </div>
+            <button class="btn btn-primary" onclick="goToScreen('screen-home')">Kembali ke Home</button>
+        </div>
+    </section>
+
+    <!-- <div id="modal-kuis" class="modal hidden">
+        <div class="modal-box">
+            <h2>Pertanyaan!</h2>
+            <p id="kuisText">Hewan pemakan daging disebut?</p>
+            <div id="kuisOptions" class="options-grid">
+            </div>
+        </div>
+    </div> -->
+<div id="modal-kuis" class="modal hidden">
+    <div class="modal-box">
+        <h2>Pertanyaan!</h2>
+        <!-- Bungkus area ini agar bisa di-scroll -->
+        <div class="modal-content-scroll">
+            <p id="kuisText">Hewan pemakan daging disebut?</p>
+            <div id="kuisOptions" class="options-grid">
+                <!-- Pilihan jawaban di sini -->
+            </div>
+        </div>
+    </div>
+</div>
+    <div id="modal-notif" class="modal hidden">
+        <div class="modal-box">
+            <h2 id="notifTitle">Benar!</h2>
+            <p id="notifText">Kamu menjawab dengan tepat.</p>
+            <button class="btn btn-primary" onclick="tutupNotif()">Lanjut</button>
+        </div>
+    </div>
+    
+
+
+    <script src="script.js"></script>
+</body>
+</html>
